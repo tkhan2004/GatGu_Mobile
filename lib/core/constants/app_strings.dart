@@ -92,6 +92,62 @@ class AppStrings {
   static const String contactName = 'Tên';
   static const String contactPhone = 'Số điện thoại';
   
+  // Mode Selection
+  static const String modeSelectionTitle = 'GẬT GÙ';
+  static const String modeSelectionSubtitle = 'Sẵn sàng lái xe';
+  static const String modeSelectionDesc = 'Kiểm tra lái trước khi tham gia';
+  static const String modeStartDriving = 'Bắt đầu lái xe';
+  static const String modeStatistics = 'Chỉ số';
+  static const String modeStatisticsDesc = 'Thống kê các chỉ số';
+  static const String modeHistory = 'Lịch sử';
+  static const String modeHistoryDesc = 'Xem lại các chuyến xe trước';
+  static const String modeSettings = 'Cài đặt';
+  static const String modeSettingsDesc = 'Điều chỉnh lái cài đặt trước chuyến đi';
+  
+  // Trip Summary
+  static const String tripSummary = 'Hoàn thành chuyến đi';
+  static const String tripEvaluation = 'Đánh giá chuyến đi hôm nay';
+  static const String tripDate = 'Ngày';
+  static const String dangerLevel = 'Mức độ nguy hiểm';
+  static const String low = 'Thấp';
+  static const String medium = 'Trung bình';
+  static const String high = 'Cao';
+  static const String summaryTitle = 'Tổng quan';
+  static const String daysActive = 'Đã lái';
+  static const String daysInactive = 'Không lái';
+  
+  // Dashboard Tabs
+  static const String tabOverview = 'Tổng quan';
+  static const String tabAdjust = 'Điều chỉnh';
+  static const String tabStatistics = 'Số liệu thống kê';
+  static const String tabTripHistory = 'Lịch sử chuyến đi';
+  
+  // Events
+  static const String events = 'Sự kiện';
+  static const String eventBlink = 'Chớp mắt';
+  static const String eventNod = 'Gục đầu';
+  static const String eventYawn = 'Ngáp';
+  static const String eventPhone = 'Sử dụng điện thoại';
+  
+  // Detection Setup
+  static const String cameraSetup = 'Cài đặt camera';
+  static const String faceDetected = 'Đã nhận khuôn mặt';
+  static const String adjustCamera = 'Điều chỉnh camera';
+  static const String adjustCameraDesc = 'Đảm bảo góc đặt camera có thể quan sát bạn trong suốt chặng đường';
+  static const String adjustAngle = 'Chỉnh góc camera';
+  
+  // Analytics
+  static const String dataAnalysis = 'Phân tích dữ liệu';
+  static const String currentStatus = 'Trạng thái hôm nay';
+  static const String averageDistribution = 'Trung bình bạn bị phân tâm';
+  static const String totalDetections = 'Tổng';
+  static const String detectionCount = 'lần';
+  static const String detectionCountFull = 'Mất tập trung';
+  
+  // Greetings
+  static const String greeting = 'Xin chào';
+  static const String userName = 'Nguyễn Văn A';
+  
   // Common
   static const String save = 'Lưu';
   static const String cancel = 'Hủy';
