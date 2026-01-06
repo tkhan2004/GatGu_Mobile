@@ -164,15 +164,10 @@ class _LoginViewState extends State<LoginView> {
                           onPressed: isLoading
                               ? null
                               : () {
-                                  // TODO: Navigate to register page
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('Tính năng đăng ký đang được phát triển'),
-                                    ),
-                                  );
+                                  context.push('/register');
                                 },
                           child: Text(
-                            AppStrings.register,
+                            'Chưa có tài khoản? ${AppStrings.register}',
                             style: const TextStyle(
                               color: AppColors.textWhite,
                               fontSize: 16,

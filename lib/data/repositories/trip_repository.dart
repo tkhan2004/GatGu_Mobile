@@ -24,7 +24,7 @@ class TripRepository {
     return await _apiService.getTripDetails(tripId);
   }
 
-  Future<List<TripModel>> getTrips({String? period}) async {
-    return await _apiService.getTrips(period: period);
+  Future<List<TripModel>> getTrips({String? period, int limit = 10}) async {
+    return await _apiService.getTrips(period: period, limit: limit);
   }
 }

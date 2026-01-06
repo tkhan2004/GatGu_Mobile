@@ -6,7 +6,7 @@ class StatisticsSummaryModel extends Equatable {
   final int totalTrips;
   final int totalDetections;
   final int totalDurationMinutes;
-  final Map<String, int> detectionBreakdown;
+  final Map<String, dynamic> detectionBreakdown;
   final List<TripModel>? recentTrips;
 
   const StatisticsSummaryModel({
@@ -22,12 +22,12 @@ class StatisticsSummaryModel extends Equatable {
       totalTrips: json['total_trips'] as int,
       totalDetections: json['total_detections'] as int,
       totalDurationMinutes: json['total_duration_minutes'] as int,
-      detectionBreakdown: Map<String, int>.from(
+      detectionBreakdown: Map<String, dynamic>.from(
         json['detection_breakdown'] as Map<String, dynamic>,
       ),
       recentTrips: json['recent_trips'] != null
           ? (json['recent_trips'] as List)
-              .map((trip) => TripModel.fromJson(trip))
+              .map((trip) => TripModel.fromSummary(trip))
               .toList()
           : null,
     );

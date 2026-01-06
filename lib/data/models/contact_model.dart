@@ -6,6 +6,7 @@ class ContactModel extends Equatable {
   final int userId;
   final String name;
   final String phoneNumber;
+  final bool isActive;
   final DateTime createdAt;
 
   const ContactModel({
@@ -13,6 +14,7 @@ class ContactModel extends Equatable {
     required this.userId,
     required this.name,
     required this.phoneNumber,
+    required this.isActive,
     required this.createdAt,
   });
 
@@ -22,6 +24,7 @@ class ContactModel extends Equatable {
       userId: json['user_id'] as int,
       name: json['name'] as String,
       phoneNumber: json['phone_number'] as String,
+      isActive: json['is_active'] as bool? ?? true,
       createdAt: DateTime.parse(json['created_at'] as String),
     );
   }
@@ -32,6 +35,7 @@ class ContactModel extends Equatable {
       'user_id': userId,
       'name': name,
       'phone_number': phoneNumber,
+      'is_active': isActive,
       'created_at': createdAt.toIso8601String(),
     };
   }
@@ -42,6 +46,7 @@ class ContactModel extends Equatable {
         userId,
         name,
         phoneNumber,
+        isActive,
         createdAt,
       ];
 }
@@ -50,16 +55,19 @@ class ContactModel extends Equatable {
 class ContactRequest {
   final String name;
   final String phoneNumber;
+  final bool isActive;
 
   const ContactRequest({
     required this.name,
     required this.phoneNumber,
+    this.isActive = true,
   });
 
   Map<String, dynamic> toJson() {
     return {
       'name': name,
       'phone_number': phoneNumber,
+      'is_active': isActive,
     };
   }
 }

@@ -22,6 +22,7 @@ class TripModel extends Equatable {
     this.durationMinutes,
   });
 
+  /// Factory for full trip with logs (from /statistics/trips/{id})
   factory TripModel.fromJson(Map<String, dynamic> json) {
     return TripModel(
       tripId: json['trip_id'] as int,
@@ -36,7 +37,23 @@ class TripModel extends Equatable {
               .map((log) => DetectionLogModel.fromJson(log))
               .toList()
           : null,
-      totalDetections: json['total_detections'] as int?,
+      totalDetections: json['total_detections'] as int? ?? 0,
+      durationMinutes: json['duration_minutes'] as int?,
+    );
+  }
+
+  /// Factory for trip summary (from /statistics/trips list)
+  factory TripModel.fromSummary(Map<String, dynamic> json) {
+    return TripModel(
+      tripId: json['trip_id'] as int,
+      userId: json['user_id'] as int,
+      startTime: DateTime.parse(json['start_time'] as String),
+      endTime: json['end_time'] != null
+          ? DateTime.parse(json['end_time'] as String)
+          : null,
+      status: json['status'] as String,
+      logs: null, // TripSummary doesn't include logs
+      totalDetections: json['total_detections'] as int? ?? 0,
       durationMinutes: json['duration_minutes'] as int?,
     );
   }

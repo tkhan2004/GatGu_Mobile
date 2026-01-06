@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:drowsiness_detection_app/core/config/api_config.dart';
 import 'package:drowsiness_detection_app/data/models/auth_model.dart';
 import 'package:drowsiness_detection_app/data/models/user_model.dart';
 import 'package:drowsiness_detection_app/data/models/trip_model.dart';
@@ -8,7 +9,6 @@ import 'package:drowsiness_detection_app/data/models/statistics_model.dart';
 
 /// API Service for all backend communication
 class ApiService {
-  static const String _baseUrl = 'http://192.168.1.100:8000'; // TODO: Configure this
   static const String _tokenKey = 'auth_token';
   
   final Dio _dio;
@@ -19,9 +19,9 @@ class ApiService {
     FlutterSecureStorage? storage,
   })  : _dio = dio ?? Dio(),
         _storage = storage ?? const FlutterSecureStorage() {
-    _dio.options.baseUrl = _baseUrl;
-    _dio.options.connectTimeout = const Duration(seconds: 30);
-    _dio.options.receiveTimeout = const Duration(seconds: 30);
+    _dio.options.baseUrl = ApiConfig.baseUrl;
+    _dio.options.connectTimeout = ApiConfig.connectTimeout;
+    _dio.options.receiveTimeout = ApiConfig.receiveTimeout;
     
     // Add interceptor for authentication
     _dio.interceptors.add(
@@ -255,14 +255,17 @@ class ApiService {
     }
   }
 
-  Future<List<TripModel>> getTrips({String? period}) async {
+  Future<List<TripModel>> getTrips({String? period, int limit = 10}) async {
     try {
       final response = await _dio.get(
         '/statistics/trips',
-        queryParameters: period != null ? {'period': period} : null,
+        queryParameters: {
+          'limit': limit,
+          if (period != null) 'period': period,
+        },
       );
       return (response.data as List)
-          .map((trip) => TripModel.fromJson(trip))
+          .map((trip) => TripModel.fromSummary(trip))
           .toList();
     } catch (e) {
       throw _handleError(e);
